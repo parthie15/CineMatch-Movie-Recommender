@@ -1,129 +1,246 @@
-# 🎬 CineMatch — Movie Recommendation System
+# 🎬 CineMatch — Hybrid Movie Recommendation System
 
-CineMatch is a movie discovery application built with Python and Streamlit. It recommends movies similar to a selected film using content-based filtering.
+An interactive movie discovery and recommendation platform built using **Python, Machine Learning, and Streamlit**.
 
-## Features
+CineMatch helps users discover movies based on their interests using multiple recommendation techniques, including content-based filtering, collaborative filtering, and popularity-based ranking.
 
-- Search and select movies
-- Recommend similar movies using TF-IDF and cosine similarity
-- Display movie posters when available
-- Show average ratings and similarity scores
-- Interactive Streamlit interface
+The project explores different recommendation approaches and combines recommendation signals to generate personalized movie suggestions through an interactive web application.
 
-## Tech Stack
+---
 
-- Python
-- Pandas
-- Scikit-learn
-- Streamlit
-- TF-IDF vectorization
-- Cosine similarity
+## ✨ Features
 
-## Dataset Setup
+- **Personalized Recommendations:** Discover movies using user rating patterns and collaborative filtering.
+- **Content-Based Filtering:** Find similar movies using genres and tags with TF-IDF vectorization and cosine similarity.
+- **Collaborative Filtering:** Explore user-based and item-based recommendation techniques using movie rating data.
+- **Hybrid Recommendations:** Combine content similarity, item-based recommendation scores, and popularity.
+- **Movie Discovery:** Search movies by title, filter by genre, and sort by ratings or popularity.
+- **Recommendation Insights:** View movie ratings, rating counts, content match, popularity, and overall recommendation scores.
+- **Personal Watchlist:** Save and remove movies using persistent SQLite database storage.
+- **Interactive Interface:** Explore and discover movies through a Streamlit web application.
 
-CineMatch uses the **MovieLens `ml-latest-small` dataset** from GroupLens Research.
+---
 
-### 1. Download the dataset
+## 🖥️ Application Screenshots
 
-Download `ml-latest-small.zip` from the official [MovieLens dataset page](https://grouplens.org/datasets/movielens/latest/).
+### 1. Home Page
 
-Extract the ZIP file.
+![CineMatch Home](screenshots/home.png)
 
-### 2. Create the data folder
+### 2. Movie Recommendations
 
-Inside the CineMatch project folder, create a folder named `data`.
+![Movie Recommendations](screenshots/recommendations.png)
 
-Copy these four files from the extracted `ml-latest-small` folder into `data/`:
+### 3. Recommendation Scoring
 
-- `movies.csv`
-- `ratings.csv`
-- `tags.csv`
-- `links.csv`
+![Recommendation Scores](screenshots/recommendation-scores.png)
 
-Your project structure should look like this:
+### 4. Personal Watchlist
+
+![My Watchlist](screenshots/watchlist.png)
+
+---
+
+## 🧠 Recommendation Techniques
+
+CineMatch explores five recommendation approaches:
+
+| Technique | Description |
+|---|---|
+| Content-Based Filtering | Uses movie genres and tags to identify similar movies |
+| User-Based Collaborative Filtering | Finds users with similar rating patterns |
+| Item-Based Collaborative Filtering | Identifies relationships between movies using user ratings |
+| Popularity-Based Filtering | Recommends movies based on popularity and rating statistics |
+| Hybrid Recommendation | Combines content, item-based, and popularity signals |
+
+### Hybrid Recommendation Algorithm
+
+The experimental hybrid model combines percentile-ranked scores from three recommendation signals:
+
+| Component | Weight |
+|---|---:|
+| Content Similarity | 25% |
+| Item-Based Recommendation | 25% |
+| Popularity | 50% |
+
+The combined scores are used to rank candidate movies and generate recommendations.
+
+---
+
+## 📊 Model Evaluation
+
+The recommendation approaches were evaluated using the **MovieLens Latest Small dataset**.
+
+### Dataset Statistics
+
+| Dataset Information | Count |
+|---|---:|
+| Movies | 9,742 |
+| Ratings | 100,836 |
+| Users | 610 |
+| Training Ratings | 80,419 |
+| Final Test Ratings | 20,417 |
+
+The dataset was divided into training, validation, and test sets. Model development used the training and validation data, while the final evaluation was performed on the held-out test set.
+
+### Final Test Results
+
+The models were compared using Precision@10, Recall@10, and NDCG@10.
+
+| Model | Precision@10 | Recall@10 | NDCG@10 |
+|---|---:|---:|---:|
+| Content-Based | 0.0050 | 0.0020 | 0.0049 |
+| Popularity | 0.1070 | 0.0816 | 0.1351 |
+| User-Based CF | 0.0002 | 0.0000 | 0.0002 |
+| Item-Based CF | 0.0082 | 0.0088 | 0.0117 |
+| **Hybrid** | **0.0338** | **0.0344** | **0.0407** |
+
+### Rating Prediction Performance
+
+Collaborative filtering was also evaluated using Root Mean Squared Error (RMSE).
+
+| Prediction Method | RMSE |
+|---|---:|
+| Global Average Baseline | 1.0500 |
+| User Average Baseline | 0.9489 |
+| Collaborative Filtering | **0.8824** |
+
+The collaborative filtering model achieved a lower RMSE than both baseline approaches on the evaluated predictions.
+
+### Evaluation Insights
+
+- The hybrid approach outperformed the other personalized recommendation approaches in the final ranking evaluation.
+- The popularity baseline achieved the strongest overall ranking metrics.
+- Collaborative filtering achieved better rating prediction performance than the global-average and user-average baselines.
+- The evaluation demonstrates the differences between rating prediction accuracy and recommendation ranking quality.
+
+---
+
+## 🛠️ Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| Python | Core programming language |
+| Streamlit | Interactive web application |
+| Pandas | Data loading and manipulation |
+| NumPy | Numerical operations |
+| Scikit-learn | Machine learning and similarity calculations |
+| TF-IDF | Text feature extraction |
+| Cosine Similarity | Movie and user similarity calculations |
+| Nearest Neighbors | Item-based recommendation |
+| SQLite | Persistent watchlist storage |
+
+---
+
+## 📂 Project Structure
 
 ```text
 CineMatch/
-├── app.py
-├── requirements.txt
-├── README.md
-└── data/
-    ├── movies.csv
-    ├── ratings.csv
-    ├── tags.csv
-    └── links.csv
+│
+├── app.py                  # Main Streamlit application
+├── evaluate_model.py       # Model evaluation script
+├── database.py             # SQLite database operations
+├── requirements.txt        # Python dependencies
+├── README.md               # Project documentation
+│
+├── data/
+│   ├── movies.csv
+│   ├── ratings.csv
+│   ├── tags.csv
+│   ├── links.csv
+│   └── movie_posters.csv   # Optional poster data
+│
+└── screenshots/
+    ├── home.png
+    ├── recommendations.png
+    ├── recommendation-scores.png
+    └── watchlist.png
 ```
 
-### 3. Optional movie posters
+---
 
-The application can display posters using `movie_posters.csv`.
+## ⚙️ Installation and Setup
 
-If you have a compatible poster mapping file, place it in the `data/` folder. Make sure you have permission to use and redistribute the poster mapping and comply with the image provider's terms.
-
-If the poster file is unavailable, update the application to handle its absence gracefully.
-
-## Installation and Usage
-
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/parthie15/CineMatch-Movie-Recommender.git
+
 cd CineMatch-Movie-Recommender
 ```
 
-### 2. Install dependencies
+### 2. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 3. Add the dataset
+### 3. Download the Dataset
 
-Follow the Dataset Setup instructions above before running the app.
+Download the **MovieLens Latest Small** dataset from GroupLens:
 
-### 4. Launch CineMatch
+https://grouplens.org/datasets/movielens/
+
+Extract the dataset and place the required CSV files inside the project's `data/` directory.
+
+Required files:
+
+- movies.csv
+- ratings.csv
+- tags.csv
+- links.csv
+
+The `movie_posters.csv` file is optional.
+
+### 4. Run the Application
 
 ```bash
-streamlit run app.py
+python -m streamlit run app.py
 ```
 
 The application will open in your browser.
 
-## How It Works
+### 5. Run Model Evaluation
 
-1. Loads movie metadata, ratings, and user-generated tags.
-2. Combines movie genres and tags into text descriptions.
-3. Converts descriptions into numerical features using TF-IDF.
-4. Calculates cosine similarity between movies.
-5. Displays similar movies with available ratings and posters.
+To evaluate the recommendation models:
 
-## Limitations
+```bash
+python evaluate_model.py
+```
 
-- Recommendations are based on movie content, not individual user viewing histories.
-- Some external poster links may be unavailable.
-- Similarity scores measure content similarity, not a guaranteed prediction of user preference.
+---
 
-## Dataset Acknowledgment
+## 🎯 Project Objectives
 
-MovieLens is provided by GroupLens Research at the University of Minnesota. Please review the dataset's included README and usage terms before using or redistributing the data.
+The primary objectives of CineMatch were:
 
-## Future Improvements
+- Understand and implement different recommendation system techniques.
+- Explore content-based and collaborative filtering approaches.
+- Develop a hybrid recommendation strategy.
+- Evaluate recommendation quality using machine learning evaluation metrics.
+- Build an interactive application that demonstrates recommendation algorithms in a practical setting.
+- Implement persistent data storage using SQLite.
 
-- Add collaborative filtering
-- Improve recommendation ranking
-- Add genre and rating filters
-- Deploy a live demo
+---
 
-## 🖥️ Application Screenshots
+## 🚀 Future Improvements
 
-### Home Page
-![CineMatch Home](screenshots/home.png)
+- Improve recommendation ranking and personalization.
+- Explore matrix factorization techniques such as Singular Value Decomposition (SVD).
+- Introduce user authentication and individual watchlists.
+- Deploy the application for public access.
+- Improve movie poster availability and metadata integration.
 
-### Movie Recommendations
-![Movie Recommendations](screenshots/recommendations.png)
+---
 
-### Recommendation Scoring
-![Recommendation Scores](screenshots/recommendation-scores.png)
+## 👨‍💻 Author
 
-### Personal Watchlist
-![My Watchlist](screenshots/watchlist.png)
+**Developed as a Data Science and Machine Learning project.**
+
+GitHub: [@parthie15](https://github.com/parthie15)
+
+**Repository:** [CineMatch — Movie Recommendation System](https://github.com/parthie15/CineMatch-Movie-Recommender)
+
+---
+
+*Built with Python, Machine Learning, and Streamlit.*
