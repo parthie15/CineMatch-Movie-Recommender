@@ -113,3 +113,17 @@ MovieLens is provided by GroupLens Research at the University of Minnesota. Plea
 - Improve recommendation ranking
 - Add genre and rating filters
 - Deploy a live demo
+
+## 🖥️ Application Screenshots
+
+### Home Page
+![CineMatch Home](screenshots/home.png)
+
+### Movie Recommendations
+![Movie Recommendations](screenshots/recommendations.png)
+
+### Recommendation Scoring
+![Recommendation Scores](screenshots/recommendation-scores.png)
+
+### Personal Watchlist
+![My Watchlist](screenshots/watchlist.png)
